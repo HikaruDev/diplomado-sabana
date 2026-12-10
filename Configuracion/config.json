@@ -1,0 +1,25 @@
+{
+  "llm": {
+    "model": "openrouter/free"
+  },
+  "rag": {
+    "ruta_documento": "data/Anillos.pdf",
+    "ruta_base_vectorial": "base_vectorial",
+    "coleccion": "documentos_rag",
+    "modelo_embeddings": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "chunk_size": 300,
+    "chunk_overlap": 50,
+    "k": 3
+  },
+  "agentes": {
+    "agente_a": {
+      "url": "http://127.0.0.1:8001"
+    },
+    "agente_b": {
+      "url": "http://127.0.0.1:8002"
+    }
+  },
+  "calendario": {
+    "zona_horaria": "America/Bogota"
+  }
+}
