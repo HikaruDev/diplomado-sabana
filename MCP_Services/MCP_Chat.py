@@ -15,7 +15,16 @@ mcp = MCPServer('Chat')
 def consultar_chat(pregunta: str) -> str:
     """Responde preguntas generales y definiciones breves."""
     # TODO: preparar SystemMessage y HumanMessage, llamar llm.invoke y devolver el contenido.
-    raise NotImplementedError('Completar consultar_chat.')
+
+    system_prompt = "Responde brevemente a la solicitud."
+
+    respuesta = llm.invoke([
+        SystemMessage(content=system_prompt),
+        HumanMessage(content=pregunta)
+    ])
+
+    return respuesta.content
+    #raise NotImplementedError('Completar consultar_chat.')
 
 
 @mcp.tool()
@@ -23,8 +32,40 @@ def chat_thinking(pregunta: str) -> str:
     """Analiza problemas complejos con la estrategia Plan-and-Solve."""
     # TODO: analizar objetivo y restricciones, proponer un plan y redactar la respuesta.
     # TODO: realizar las tres llamadas consecutivas con llm.invoke().
-    raise NotImplementedError('Completar chat_thinking.')
 
+    # Primera llamada: identificar el objetivo y las restricciones.
+    analisis = llm.invoke([
+        SystemMessage(
+            content="Identifica el objetivo y las restricciones. "
+                    "No respondas todavía."
+        ),
+        HumanMessage(content=pregunta)
+    ]).content
 
-if __name__ == '__main__':
+    # Segunda llamada: elaborar un plan.
+    plan = llm.invoke([
+        SystemMessage(
+            content="Propón un plan breve de máximo tres pasos."
+        ),
+        HumanMessage(
+            content=f"Pregunta: {pregunta}\nAnálisis: {analisis}"
+        )
+    ]).content
+
+    # Tercera llamada: generar la respuesta final.
+    respuesta = llm.invoke([
+        SystemMessage(
+            content="Responde al usuario de forma clara usando el plan."
+        ),
+        HumanMessage(
+            content=f"Pregunta: {pregunta}\n"
+                    f"Análisis: {analisis}\n"
+                    f"Plan: {plan}"
+        )
+    ]).content
+
+    return respuesta
+    #raise NotImplementedError('Completar chat_thinking.')
+
+if __name__ == '__main__':\
     mcp.run(transport='stdio')
