@@ -1,10 +1,12 @@
 from typing import TypedDict
-from langchain_core.messages import SystemMessage, HumanMessage
-from langgraph.graph import StateGraph, START, END
-from Configuracion import modelo, URL_B
+
+from langchain_core.messages import HumanMessage, SystemMessage
+from langgraph.graph import END, START, StateGraph
+
 from A2A.Cliente import consultar_agente
 from Agente_A.Especialistas.Chat import chat
 from Agente_A.Especialistas.RAG import rag
+from Configuracion import URL_B, modelo
 
 
 # 1. Estado compartido por los nodos del grafo.
@@ -125,8 +127,8 @@ def crear_grafo():
 
 
 if __name__ == '__main__':
-    from Configuracion import URL_A
     from A2A.Protocolo import servir
+    from Configuracion import URL_A
 
     habilidades = [
         ('chat', 'Chat y Razonamiento', 'Responde consultas generales y análisis paso a paso.'),
